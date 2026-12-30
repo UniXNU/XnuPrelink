@@ -242,6 +242,46 @@ class FilesetEmitTests(unittest.TestCase):
         self.assertEqual(sites[0xfffffe000846a860 + slide], 0xfffffff0071e1188 + 4)
         self.assertEqual(sites[0xfffffe000846af20 + slide], 0xfffffff0071f2f38 + 4)
 
+    def test_reviewed_sites_pins_26c91_amfi_and_fairplay_slots(self):
+        from fileset_emit import reviewed_sites
+
+        class DummyNative:
+            def symbols(self):
+                return {
+                    0xfffffff007100000: ['_unixnu_kernel_stack_shift'],
+                    0xfffffff0071e1188: ['_ipc_kernel_map'],
+                    0xfffffff0071f2f38: ['_kernel_map'],
+                }
+
+        inputs = {
+            'kernelcache_sha256': '0c825660283362c6cfaf03a042f4d3e819d1c83d75b9d8fef980db0965157b87',
+            'entry': 'com.apple.kernel',
+        }
+        slide = 0x1f000000000
+        sites = reviewed_sites(inputs, DummyNative(), slide)
+        self.assertEqual(sites[0xfffffe00081d8820 + slide], 0xfffffff007100000)
+        self.assertEqual(sites[0xfffffe000846eb40 + slide], 0xfffffff0071e1188 + 4)
+        self.assertEqual(sites[0xfffffe000846f200 + slide], 0xfffffff0071f2f38 + 4)
+
+
+    def test_reviewed_sites_rejects_mismatched_26c91_sha256(self):
+        from fileset_emit import reviewed_sites
+
+        class DummyNative:
+            def symbols(self):
+                return {
+                    0xfffffff007100000: ['_unixnu_kernel_stack_shift'],
+                    0xfffffff0071e1188: ['_ipc_kernel_map'],
+                    0xfffffff0071f2f38: ['_kernel_map'],
+                }
+
+        inputs = {
+            'kernelcache_sha256': '0000000000000000000000000000000000000000000000000000000000000000',
+            'entry': 'com.apple.kernel',
+        }
+        sites = reviewed_sites(inputs, DummyNative(), 0x1f000000000)
+        self.assertEqual(sites, {})
+
 
 if __name__ == '__main__':
     unittest.main()
