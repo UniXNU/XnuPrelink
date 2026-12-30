@@ -1,0 +1,25 @@
+{
+ "inputs": {
+  "kernelcache_sha256": "0c825660283362c6cfaf03a042f4d3e819d1c83d75b9d8fef980db0965157b87",
+  "entry": "com.apple.kernel"
+ },
+ "sites": [
+  {
+   "site": "0xfffffe00081d8820",
+   "native_symbol": "_unixnu_kernel_stack_shift",
+   "evidence": "macOS 27.3.1 (26C91) AppleMobileFileIntegrity GOT slot for PAGE_SHIFT_CONST (read by _CEElementIterate 0xfffffe000985d02c), bound to _unixnu_kernel_stack_shift."
+  },
+  {
+   "site": "0xfffffe000846eb40",
+   "native_symbol": "_ipc_kernel_map",
+   "addend": 4,
+   "evidence": "macOS 27.3.1 (26C91) com.apple.driver.FairPlayIOKit constant table entry pointing to _ipc_kernel_map + 4 (0xfffffe0007e9f5a4)."
+  },
+  {
+   "site": "0xfffffe000846f200",
+   "native_symbol": "_kernel_map",
+   "addend": 4,
+   "evidence": "macOS 27.3.1 (26C91) com.apple.driver.FairPlayIOKit constant table entry pointing to _kernel_map + 4 (0xfffffe0007f2ccec)."
+  }
+ ]
+}
